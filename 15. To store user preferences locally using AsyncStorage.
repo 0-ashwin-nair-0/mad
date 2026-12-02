@@ -1,0 +1,90 @@
+QUESTION 15: To store user preferences locally using AsyncStorage.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+Install AsyncStorage once:
+   npx expo install @react-native-async-storage/async-storage
+
+CODE (App.js)
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export default function App() {
+  const [preference, setPreference] = useState('');
+  const [message, setMessage] = useState('');
+
+  const savePreference = async () => {
+    try {
+      await AsyncStorage.setItem('userPreference', preference);
+      setMessage('Preference Saved Successfully!');
+    } catch (error) {
+      setMessage('Error saving preference');
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>User Preferences</Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your preference"
+        value={preference}
+        onChangeText={setPreference}
+      />
+
+      <Button title="Save Preference" onPress={savePreference} />
+
+      <Text>{message}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  input: {
+    borderWidth: 1,
+    padding: 12,
+    marginBottom: 15,
+  },
+});
+
+HOW TO RUN
+1. Install AsyncStorage once using the command above.
+2. Save the code in App.js.
+3. Run:
+   npx expo start
+4. Press w for Expo Web, or scan the QR code with Expo Go on a phone.
+
+EXPECTED OUTPUT
+Enter a preference and press Save Preference. A success message appears after it is stored.
+
+NOTE
+AsyncStorage stores string key-value pairs locally. The key in this example is userPreference. For objects, convert them with JSON.stringify() before saving.
