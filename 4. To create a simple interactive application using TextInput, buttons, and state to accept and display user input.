@@ -1,0 +1,66 @@
+QUESTION 4: To create a simple interactive application using TextInput, buttons, and state to accept and display user input.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+No extra package is required.
+
+CODE (App.js)
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
+ 
+export default function App() {
+  const [name, setName] = useState('');
+  const [shownName, setShownName] = useState('');
+ 
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>User Input App</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your name"
+        value={name}
+        onChangeText={setName}
+      />
+      <Button title="Submit" onPress={() => setShownName(name)} />
+      <Text style={styles.result}>Your Name: {shownName}</Text>
+    </View>
+  );
+}
+ 
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', padding: 25 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, textAlign: 'center' },
+  input: { borderWidth: 1, borderColor: '#888', padding: 12, marginBottom: 15, borderRadius: 8 },
+  result: { fontSize: 18, marginTop: 20 }
+});
+
+HOW TO RUN
+1. Open a terminal in the ReactNativePracticals project folder.
+2. Start Expo:
+   npx expo start
+3. When the Expo terminal menu appears, press w to open the app in your PC browser (Expo Web).
+4. Keep the terminal/server running while testing. Save App.js after edits; the browser should refresh automatically.
+5. To stop the server, return to the terminal and press Ctrl + C.
+
+EXPECTED OUTPUT
+Enter a name in the text box and press Submit. The submitted name appears below the button.
+
+NOTE
+onChangeText updates the name state as the user types. Submit copies that value into shownName.
