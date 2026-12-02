@@ -1,0 +1,88 @@
+QUESTION 7: To implement screen navigation using React Navigation and a Bottom Tab Navigator.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+Install the navigation packages once from the project folder:
+   npm install @react-navigation/native @react-navigation/bottom-tabs
+   npx expo install react-native-screens react-native-safe-area-context
+
+CODE (App.js)
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+const Tab = createBottomTabNavigator();
+
+function HomeScreen() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.text}>Welcome to Home Screen!</Text>
+    </View>
+  );
+}
+
+function ProfileScreen() {
+  return (
+    <View style={styles.screen}>
+      <Text style={styles.text}>Student Profile</Text>
+      <Text>Name: Kinjal</Text>
+      <Text>Course: B.Tech CSE</Text>
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator>
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Profile" component={ProfileScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  text: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 10
+  }
+});
+
+HOW TO RUN
+1. Install the dependencies listed above (only once).
+2. Save this code in the root App.js file.
+3. Run:
+   npx expo start
+4. Press w to open the web version. If the browser shows a platform compatibility issue, test on an Android device with Expo Go.
+
+EXPECTED OUTPUT
+Displays Home and Profile as separate tabs at the bottom of the screen.
+
+NOTE
+NavigationContainer wraps the navigation structure. Tab.Navigator defines the tabs, and each Tab.Screen connects a screen component.
