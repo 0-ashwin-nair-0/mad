@@ -1,0 +1,63 @@
+QUESTION 5: To develop a dynamic course list using ScrollView and JavaScript array methods.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+No extra package is required.
+
+CODE (App.js)
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
+ 
+const courses = ['Java', 'Python', 'React Native', 'DBMS', 'Artificial Intelligence'];
+ 
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Course List</Text>
+      <ScrollView>
+        {courses.map((course, index) => (
+          <View key={index} style={styles.item}>
+            <Text>{index + 1}. {course}</Text>
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+ 
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 20, paddingTop: 60 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 15 },
+  item: { padding: 18, backgroundColor: '#eaf2ff', marginBottom: 10, borderRadius: 8 }
+});
+
+HOW TO RUN
+1. Open a terminal in the ReactNativePracticals project folder.
+2. Start Expo:
+   npx expo start
+3. When the Expo terminal menu appears, press w to open the app in your PC browser (Expo Web).
+4. Keep the terminal/server running while testing. Save App.js after edits; the browser should refresh automatically.
+5. To stop the server, return to the terminal and press Ctrl + C.
+
+EXPECTED OUTPUT
+A scrollable list displays Java, Python, React Native, DBMS and Artificial Intelligence.
+
+NOTE
+map() loops through the array and creates one row for each course. ScrollView allows the list to scroll.
