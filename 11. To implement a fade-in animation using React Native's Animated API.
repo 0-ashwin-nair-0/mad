@@ -1,0 +1,67 @@
+QUESTION 11: To implement a fade-in animation using React Native's Animated API.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+No extra package is required.
+
+CODE (App.js)
+import React, { useEffect, useRef } from 'react';
+import { View, Text, Animated, StyleSheet } from 'react-native';
+ 
+export default function App() {
+  const fade = useRef(new Animated.Value(0)).current;
+ 
+  useEffect(() => {
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: 1500,
+      useNativeDriver: true
+    }).start();
+  }, []);
+ 
+  return (
+    <View style={styles.container}>
+      <Animated.View style={[styles.card, { opacity: fade }]}>
+        <Text style={styles.text}>Welcome!</Text>
+        <Text>The screen fades in smoothly.</Text>
+      </Animated.View>
+    </View>
+  );
+}
+ 
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  card: { padding: 35, backgroundColor: '#dbeafe', borderRadius: 12 },
+  text: { fontSize: 25, fontWeight: 'bold', marginBottom: 10 }
+});
+
+HOW TO RUN
+1. Open a terminal in the ReactNativePracticals project folder.
+2. Start Expo:
+   npx expo start
+3. When the Expo terminal menu appears, press w to open the app in your PC browser (Expo Web).
+4. Keep the terminal/server running while testing. Save App.js after edits; the browser should refresh automatically.
+5. To stop the server, return to the terminal and press Ctrl + C.
+
+EXPECTED OUTPUT
+The Welcome card gradually changes from transparent to fully visible.
+
+NOTE
+Animated.Value(0) starts the opacity at zero. Animated.timing() changes it to 1 over 1500 milliseconds.
