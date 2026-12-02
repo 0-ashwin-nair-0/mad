@@ -1,0 +1,68 @@
+QUESTION 12: To create an animated user interface with a button that triggers or replays an animation.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+No extra package is required.
+
+CODE (App.js)
+import React, { useRef } from 'react';
+import { View, Text, Animated, Button, StyleSheet } from 'react-native';
+ 
+export default function App() {
+  const fade = useRef(new Animated.Value(0)).current;
+ 
+  const playAnimation = () => {
+    fade.setValue(0);
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: 1200,
+      useNativeDriver: true
+    }).start();
+  };
+ 
+  return (
+    <View style={styles.container}>
+      <Animated.View style={[styles.card, { opacity: fade }]}>
+        <Text style={styles.text}>Animation Complete!</Text>
+      </Animated.View>
+      <Button title="Play / Replay Animation" onPress={playAnimation} />
+    </View>
+  );
+}
+ 
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 25 },
+  card: { padding: 25, backgroundColor: '#dcfce7', borderRadius: 12 },
+  text: { fontSize: 20, fontWeight: 'bold' }
+});
+
+HOW TO RUN
+1. Open a terminal in the ReactNativePracticals project folder.
+2. Start Expo:
+   npx expo start
+3. When the Expo terminal menu appears, press w to open the app in your PC browser (Expo Web).
+4. Keep the terminal/server running while testing. Save App.js after edits; the browser should refresh automatically.
+5. To stop the server, return to the terminal and press Ctrl + C.
+
+EXPECTED OUTPUT
+Press Play / Replay Animation. The message fades in. Press the button again to replay it.
+
+NOTE
+fade.setValue(0) resets the animation before it starts again. stopAnimation() prevents an earlier animation from continuing.
