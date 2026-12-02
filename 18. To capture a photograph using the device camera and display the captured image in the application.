@@ -1,0 +1,82 @@
+QUESTION 18: To capture a photograph using the device camera and display the captured image in the application.
+
+SETUP
+1. Install Node.js (LTS) and Visual Studio Code.
+2. Open Command Prompt or the VS Code terminal.
+3. Check that Node.js and npm are installed:
+   node -v
+   npm -v
+4. Create the Expo project (if you already created it for your practical work, open that existing project):
+   mkdir C:\mad
+   cd C:\mad
+   npx create-expo-app@latest ReactNativePracticals --template blank
+5. Enter the project:
+   cd ReactNativePracticals
+6. Install the web support packages:
+   npx expo install react-dom react-native-web
+7. Open the ReactNativePracticals folder in VS Code.
+8. For each practical, replace the contents of the root App.js with that practical's code and save the file.
+   You can reuse this same project for the other practicals by replacing App.js with the required code.
+
+DEPENDENCIES
+Install Expo Camera once if it is not already installed:
+   npx expo install expo-camera
+
+CODE (App.js)
+import React, { useRef, useState } from 'react';
+import { View, Text, Button, Image, StyleSheet } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+ 
+export default function App() {
+  const cameraRef = useRef(null);
+  const [permission, requestPermission] = useCameraPermissions();
+  const [photo, setPhoto] = useState(null);
+ 
+  if (!permission) return <View style={styles.container}><Text>Checking permission...</Text></View>;
+ 
+  if (!permission.granted) {
+    return (
+      <View style={styles.container}>
+        <Text>Camera permission is required.</Text>
+        <Button title="Grant Permission" onPress={requestPermission} />
+      </View>
+    );
+  }
+ 
+  const takePhoto = async () => {
+    if (cameraRef.current) {
+      const result = await cameraRef.current.takePictureAsync();
+      setPhoto(result.uri);
+    }
+  };
+ 
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Capture Photo</Text>
+      <CameraView ref={cameraRef} style={styles.camera} facing="back" />
+      <Button title="Take Photo" onPress={takePhoto} />
+      {photo && <Image source={{ uri: photo }} style={styles.photo} />}
+    </View>
+  );
+}
+ 
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', padding: 15, paddingTop: 35, gap: 12 },
+  title: { fontSize: 23, fontWeight: 'bold' },
+  camera: { width: '100%', height: 280 },
+  photo: { width: 150, height: 150, resizeMode: 'cover' }
+});
+
+HOW TO RUN
+1. Install expo-camera once.
+2. Save the code in App.js.
+3. Start Expo:
+   npx expo start
+4. Scan the QR code with Expo Go on a physical Android device and grant camera permission.
+5. Point the camera at something and press Take Photo. The captured image appears below the camera preview.
+
+EXPECTED OUTPUT
+Shows a live camera preview. Press Take Photo to capture an image and display it below the preview.
+
+NOTE
+Camera capture is most reliable on a physical device. The camera permission must be granted before the preview and capture can work.
